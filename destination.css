@@ -1,0 +1,265 @@
+/* ===========================
+   RESET (Efa tsara io)
+=========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Font maoderina kokoa */
+    background: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ===========================
+   NAVIGATION (Responsive)
+=========================== */
+header {
+    background: #306977;
+    padding: 15px 5%; /* Natao 5% mba ho malalaka kokoa amin'ny finday */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Io no manampy azy hidina raha tsy ampy ny toerana */
+    gap: 15px;
+}
+
+nav h2 {
+    color: white;
+    font-size: clamp(20px, 5vw, 28px); /* Mihena kely ny font amin'ny finday */
+    white-space: nowrap;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: clamp(15px, 3vw, 30px); /* Mihena ny elanelana raha tery ny écran */
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #FFD166;
+}
+
+.active {
+    border-bottom: 2px solid #FFD166; /* Natao matevina kely kokoa mba ho hita maso */
+    padding-bottom: 2px;
+}
+
+/* Fanampiny raha finday kely (max 600px) */
+@media (max-width: 600px) {
+    nav {
+        justify-content: center; /* Entina eo afovoany ny logo sy menu */
+        flex-direction: column;
+    }
+    
+    nav ul {
+        gap: 15px;
+        margin-top: 10px;
+    }
+}
+
+/* ===========================
+   PAGE HEADER
+=========================== */
+@keyframes apparitionFluide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0); 
+  }
+}.page-header {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url("images/destNat.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    
+    /* Ovaina ny height: Aza asiana 1000px fa ampiasao 'vh' (Viewport Height) */
+    min-height: 60vh; /* 60% amin'ny haavon'ny écran no horaisiny */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Mba ho eo afovoany foana ny text */
+    align-items: center;
+    
+    opacity: 0;
+    animation: apparitionFluide 1s ease forwards;
+}
+
+.page-header h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem); /* Ny 'clamp' dia mampitombo/mampihena ny font ho azy */
+    color: white;
+    margin: 20px 0;
+}
+
+.page-header p {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    color: white;
+    max-width: 800px; /* Mba tsy ho lava be ny andininy */
+    margin-right: 20px;
+}
+
+/* @media: Raha finday kely dia mampihena ny padding */
+@media (max-width: 600px) {
+    .page-header {
+        padding: 40px 15px;
+        min-height: 50vh;
+    }
+}
+
+
+
+.card1{
+    background-image: url("images/nosy_BE.png");
+}
+
+.card2{
+    background-image: url("images/TSINGY.jpg");
+}
+
+.card3{
+    background-image: url("images/SAINTE.jpg");
+}
+
+.card4{
+    background-image: url("images/MORONDAVA.jpg");
+}
+
+.card5{
+    background-image: url("images/ANTSIRA.jpg");
+}
+
+.card6{
+    background-image: url("images/ifaty.jpg");
+}
+
+.card7{
+    background-image: url("images/andasibe.jpg");
+}
+
+.card8{
+    background-image: url("images/toliara.jpg");
+}/* ===========================
+   DESTINATION (Responsive)
+=========================== */
+
+.destination {
+    padding: 80px 5%; /* Natao 5% fa tsy 8% mba ho malalaka kokoa amin'ny finday */
+    background: #f8f9fa;
+    text-align: center;
+}
+.section-title span, p {
+    font-size: clamp(18px, 5vw, 27px);
+    margin-bottom: 20px;
+}
+.destination .section-title h2 {
+    /* Mampiasa clamp mba hampihena ny font size ho azy raha tery ny écran */
+    font-size: clamp(28px, 5vw, 42px);
+    margin: 15px 0;
+    color: #1b2a49;
+}
+
+/* Grid: Eto no tena zava-dehibe */
+.destination-grid {
+    display: grid;
+    /* Mampiasa auto-fit sy minmax mba ho responsive ho azy tsy mila @media be */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+/* Card */
+.destination-card {
+    height: 320px;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    transition: 0.4s;
+}
+
+/* Texte */
+.destination-card h3 {
+    position: relative;
+    color: white;
+    font-size: clamp(20px, 3vw, 30px); /* Mihena ny habe raha tery ny écran */
+    font-weight: bold;
+    text-align: center;
+    z-index: 2;
+    text-shadow: 0 3px 10px rgba(0,0,0,.7);
+    padding: 0 10px;
+}
+
+/* Media Query fanampiny (Raha tiana ho kely kokoa ny sary amin'ny finday) */
+@media (max-width: 480px) {
+    .destination {
+        padding: 40px 15px;
+    }
+    
+    .destination-card {
+        height: 250px; /* Fohy kokoa amin'ny finday */
+    }
+}
+.FIN {
+    padding: 80px 20px; /* Padding lehibe mba hanome rivotra ny pejy */
+    background: #ffffff; /* Fotsy madio */
+    text-align: center;
+    display: flex;
+    justify-content: center;
+}
+
+.FIN p {
+    font-size: clamp(1rem, 2vw, 1.25rem); /* Responsive font-size */
+    color: #4a4a4a; /* Loko volondavenona malefaka (tsy mainty be) */
+    line-height: 1.8; /* Fanelanelanana eo anelanelan'ny andininy */
+    max-width: 800px; /* Manakana ny fehezanteny tsy ho lava loatra, mora vakiana */
+    font-weight: 300; /* Endrika maivana sy elegant */
+    font-style: italic; /* Manome endrika "tononkalo" na famaranana milamina */
+    border-top: 1px solid #eee; /* Tsipika manify ho mariky ny fiafarana */
+    padding-top: 40px;
+}
+
+/* Fanampiny raha tianao asiana haingo kely */
+.FIN::before {
+    content: "● ● ●";
+    display: block;
+    margin-bottom: 30px;
+    color: #2E8B57; /* Maitso, mifanaraka amin'ny theme-nao */
+    letter-spacing: 5px;
+}
+/* ===========================
+   FOOTER
+=========================== */
+
+footer{
+    background: #0B6E4F;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}

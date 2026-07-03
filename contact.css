@@ -1,0 +1,208 @@
+/* ===========================
+   RESET (Efa tsara io)
+=========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Font maoderina kokoa */
+    background: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ===========================
+   NAVIGATION (Responsive)
+=========================== */
+header {
+    background: #306977;
+    padding: 15px 5%; /* Natao 5% mba ho malalaka kokoa amin'ny finday */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Io no manampy azy hidina raha tsy ampy ny toerana */
+    gap: 15px;
+}
+
+nav h2 {
+    color: white;
+    font-size: clamp(20px, 5vw, 28px); /* Mihena kely ny font amin'ny finday */
+    white-space: nowrap;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: clamp(15px, 3vw, 30px); /* Mihena ny elanelana raha tery ny écran */
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #FFD166;
+}
+
+.active {
+    border-bottom: 2px solid #FFD166; /* Natao matevina kely kokoa mba ho hita maso */
+    padding-bottom: 2px;
+}
+
+/* Fanampiny raha finday kely (max 600px) */
+@media (max-width: 600px) {
+    nav {
+        justify-content: center; /* Entina eo afovoany ny logo sy menu */
+        flex-direction: column;
+    }
+    
+    nav ul {
+        gap: 15px;
+        margin-top: 10px;
+    }
+}
+/* ===========================
+   PAGE HEADER
+=========================== */
+@keyframes apparitionFluide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0); 
+  }
+}
+.page-header{
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+}
+
+.page-header h1{
+    font-size: 42px;
+    color: #0aa070;
+    margin-bottom: 10px;
+    opacity: 0;
+    animation: apparitionFluide 1s ease forwards;
+}
+
+.page-header p{
+    font-size: 18px;
+    color: #555;
+    opacity: 0;
+    animation: apparitionFluide 2s ease forwards;
+}
+
+/* ===========================
+   CONTACT FORM (Elegant & Responsive)
+=========================== */
+
+.contact-container {
+    display: flex;
+    justify-content: center;
+    padding: 80px 20px;
+    opacity: 0;
+    animation: apparitionFluide 2s ease forwards;
+}
+
+form {
+    background: #ffffff;
+    padding: 40px;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #000911;
+}
+
+input, textarea {
+    padding: 12px 15px;
+    border: 1px solid #e1e1e1; /* Loko malefaka kokoa noho ny #ccc */
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    font-family: inherit;
+}
+
+/* Effet rehefa tsindriana ny input */
+input:focus, textarea:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 8px rgba(52, 152, 219, 0.2);
+}
+
+textarea {
+    resize: none;
+    height: 120px;
+}
+
+/* ===========================
+   BUTTON (Elegant)
+=========================== */
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #FFD166;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #333;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.3s;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #ffc107;
+    transform: translateY(-2px); /* Miakatra kely rehefa asiana mouse */
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:hover{
+    background: #0B6E4F;
+    color: white;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer{
+    background: #0B6E4F;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
